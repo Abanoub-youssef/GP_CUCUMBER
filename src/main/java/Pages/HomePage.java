@@ -1,31 +1,37 @@
 package Pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 public class HomePage {
 
     WebDriver driver;
 
-    // Constructor
+    // Constructor with PageFactory
     public HomePage(WebDriver driver) {
         this.driver = driver;
+        PageFactory.initElements(driver, this);
+
     }
 
-    // Specific Module Links (Most Used)
-    private By loginLink = By.linkText("Form Authentication");
-    private By forgotPasswordLink = By.linkText("Forgot Password");
+    // Locators
+    @FindBy(css = "a[href='/contact_us']")
+    public WebElement contactUSButton;
+
+    @FindBy(css = "a[href='/login']")
+    public WebElement signupLoginButton;
 
     // ------- Page Actions -------
 
-    public LoginPage openLoginPage() {
-        driver.findElement(loginLink).click();
-        return new LoginPage(driver);
+    public ContactUsPage openContactUS() {
+        contactUSButton.click();
+        return new ContactUsPage(driver);
     }
 
-    public ForgotPasswordPage openForgotPassword() {
-        driver.findElement(forgotPasswordLink).click();
-        return new ForgotPasswordPage(driver);
+    public SignupPage openSignup() {
+        signupLoginButton.click();
+        return new SignupPage(driver);
     }
-
 }

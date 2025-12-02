@@ -11,7 +11,7 @@ public class Hooks {
     public void Setup() {
         webDriver = new FirefoxDriver();
         webDriver.manage().window().maximize();
-        webDriver.get("https://the-internet.herokuapp.com/");
+        webDriver.get("https://automationexercise.com/");
     }
 
     @After
